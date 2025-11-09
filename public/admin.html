@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Cruzera</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .admin-header {
+            background: linear-gradient(135deg, #0077be 0%, #00a8cc 100%);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 80px;
+        }
+        
+        .admin-nav {
+            background: #2c3e50;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 80px;
+            z-index: 100;
+        }
+        
+        .admin-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            margin: 0;
+            padding: 0;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .admin-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .admin-nav a:hover,
+        .admin-nav a.active {
+            background: #34495e;
+        }
+        
+        .admin-content {
+            padding: 2rem 0;
+            min-height: 70vh;
+        }
+        
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .admin-card {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+        }
+        
+        .admin-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .admin-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-2px);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        
+        .btn-admin {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-admin:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .data-table th,
+        .data-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .data-table th {
+            background: var(--bg-secondary);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .data-table tr:hover {
+            background: var(--bg-secondary);
+        }
+        
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-inactive {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn-small {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.8rem;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-edit {
+            background: #007bff;
+            color: white;
+        }
+        
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn-view {
+            background: #28a745;
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .quick-actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .quick-action {
+            background: var(--accent-color);
+            color: var(--text-primary);
+            padding: 1rem 1.5rem;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .quick-action:hover {
+            background: #e6c200;
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .admin-nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+            }
+            
+            .admin-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .quick-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-anchor"></i>
+                <span>Cruzera Admin</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+            </ul>
+            <div class="nav-auth">
+                <span id="adminGreeting">Admin Panel</span>
+                <button id="logoutBtn" class="btn btn-outline">Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="admin-header">
+        <div class="container">
+            <h1><i class="fas fa-anchor"></i> Cruzera Management System</h1>
+            <p>Professional cruise fleet management and operations</p>
+        </div>
+    </div>
+
+    <div class="admin-nav">
+        <div class="container">
+            <ul>
+                <li><a href="#dashboard" class="tab-link active" data-tab="dashboard">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a></li>
+                <li><a href="#cruises" class="tab-link" data-tab="cruises">
+                    <i class="fas fa-compass"></i> Cruises
+                </a></li>
+                <li><a href="#ships" class="tab-link" data-tab="ships">
+                    <i class="fas fa-ship"></i> Ships
+                </a></li>
+                <li><a href="#bookings" class="tab-link" data-tab="bookings">
+                    <i class="fas fa-ticket-alt"></i> Bookings
+                </a></li>
+                <li><a href="#passengers" class="tab-link" data-tab="passengers">
+                    <i class="fas fa-users"></i> Passengers
+                </a></li>
+                <li><a href="#crew" class="tab-link" data-tab="crew">
+                    <i class="fas fa-user-tie"></i> Crew
+                </a></li>
+                <li><a href="#reports" class="tab-link" data-tab="reports">
+                    <i class="fas fa-chart-bar"></i> Reports
+                </a></li>
+            </ul>
+        </div>
+    </div>
+
+    <main class="admin-content">
+        <div class="container">
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <div class="quick-actions">
+                    <a href="#" class="quick-action" onclick="showAddCruiseForm()">
+                        <i class="fas fa-plus"></i> Add New Cruise
+                    </a>
+                    <a href="#" class="quick-action" onclick="showAddShipForm()">
+                        <i class="fas fa-plus"></i> Add New Ship
+                    </a>
+                    <a href="#" class="quick-action" onclick="viewRecentBookings()">
+                        <i class="fas fa-eye"></i> View Recent Bookings
+                    </a>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-ship"></i>
+                        </div>
+                        <div class="stat-number" id="totalShips">15</div>
+                        <div class="stat-label">Active Ships</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-compass"></i>
+                        </div>
+                        <div class="stat-number" id="totalCruises">42</div>
+                        <div class="stat-label">Available Cruises</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-ticket-alt"></i>
+                        </div>
+                        <div class="stat-number" id="totalBookings">1,247</div>
+                        <div class="stat-label">Total Bookings</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-number" id="totalPassengers">8,934</div>
+                        <div class="stat-label">Total Passengers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-number" id="totalRevenue">$2.4M</div>
+                        <div class="stat-label">Total Revenue</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="stat-number" id="totalCrew">456</div>
+                        <div class="stat-label">Crew Members</div>
+                    </div>
+                </div>
+
+                <div class="admin-grid">
+                    <div class="admin-card">
+                        <h3><i class="fas fa-calendar-check"></i> Recent Bookings</h3>
+                        <div id="recentBookings">
+                            <p>Loading recent bookings...</p>
+                        </div>
+                    </div>
+                    <div class="admin-card">
+                        <h3><i class="fas fa-exclamation-triangle"></i> System Alerts</h3>
+                        <div id="systemAlerts">
+                            <div class="alert alert-warning">
+                                <i class="fas fa-wrench"></i> Ship maintenance scheduled for Ocean Majesty
+                            </div>
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle"></i> New booking system update available
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cruises Tab -->
+            <div id="cruises" class="tab-content">
+                <div id="cruisesList">
+                    <p>Loading cruises...</p>
+                </div>
+            </div>
+
+            <!-- Ships Tab -->
+            <div id="ships" class="tab-content">
+                <div id="shipsList">
+                    <p>Loading ships...</p>
+                </div>
+            </div>
+
+            <!-- Bookings Tab -->
+            <div id="bookings" class="tab-content">
+                <div id="bookingsList">
+                    <p>Loading bookings...</p>
+                </div>
+            </div>
+
+            <!-- Passengers Tab -->
+            <div id="passengers" class="tab-content">
+                <div class="admin-card">
+                    <h3><i class="fas fa-users"></i> Passenger Management</h3>
+                    <p>Passenger management features coming soon...</p>
+                </div>
+            </div>
+
+            <!-- Crew Tab -->
+            <div id="crew" class="tab-content">
+                <div class="admin-card">
+                    <h3><i class="fas fa-user-tie"></i> Crew Management</h3>
+                    <p>Crew management features coming soon...</p>
+                </div>
+            </div>
+
+            <!-- Reports Tab -->
+            <div id="reports" class="tab-content">
+                <div class="admin-card">
+                    <h3><i class="fas fa-chart-bar"></i> Reports & Analytics</h3>
+                    <p>Reports and analytics features coming soon...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-firestore-compat.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="js/config.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

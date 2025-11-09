@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Cruzera</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="login-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Inline CSS Fallback for Login Page */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .auth-container { 
+            min-height: 100vh; 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .auth-card { 
+            background: white; 
+            padding: 3rem; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            max-width: 500px; 
+            margin: auto;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .auth-background { 
+            position: relative; 
+            overflow: hidden; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+        }
+        .auth-image { 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            z-index: 1; 
+        }
+        .auth-image img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+        }
+        .auth-overlay { 
+            position: relative; 
+            z-index: 2; 
+            background: rgba(0,0,0,0.6); 
+            color: white; 
+            padding: 3rem; 
+            text-align: center; 
+            border-radius: 20px; 
+            backdrop-filter: blur(10px); 
+            max-width: 400px; 
+        }
+        .auth-header { text-align: center; margin-bottom: 2rem; }
+        .auth-logo { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-bottom: 1rem; }
+        .auth-logo i { font-size: 2rem; color: #667eea; }
+        .auth-logo h1 { font-size: 1.8rem; color: #333; margin: 0; }
+        .auth-header h2 { color: #333; margin-bottom: 0.5rem; font-size: 1.8rem; }
+        .auth-header p { color: #666; margin: 0; }
+        .auth-form { display: flex; flex-direction: column; gap: 1.5rem; }
+        .form-group { display: flex; flex-direction: column; }
+        .form-group label { margin-bottom: 0.5rem; font-weight: 500; color: #333; }
+        .input-group { position: relative; display: flex; align-items: center; }
+        .input-group i { position: absolute; left: 1rem; color: #666; z-index: 2; }
+        .input-group input { 
+            width: 100%; 
+            padding: 1rem 1rem 1rem 3rem; 
+            border: 2px solid #e2e8f0; 
+            border-radius: 8px; 
+            font-size: 1rem; 
+            background: white; 
+        }
+        .input-group input:focus { outline: none; border-color: #667eea; }
+        .password-toggle { 
+            position: absolute; 
+            right: 1rem; 
+            background: none; 
+            border: none; 
+            color: #666; 
+            cursor: pointer; 
+            padding: 0.5rem; 
+            z-index: 2; 
+        }
+        .form-options { display: flex; justify-content: space-between; align-items: center; margin: 0.5rem 0; }
+        .checkbox-label { display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-size: 0.9rem; color: #666; }
+        .forgot-link { color: #667eea; text-decoration: none; font-size: 0.9rem; }
+        .btn { 
+            padding: 1rem; 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-size: 1rem; 
+            font-weight: 600; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 0.5rem; 
+        }
+        .btn-full { width: 100%; }
+        .btn-primary { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            color: white; 
+        }
+        .btn-primary:hover { transform: translateY(-2px); }
+        /* Social login styles removed - using email/password only */
+        .auth-footer { text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #e2e8f0; }
+        .auth-footer p { margin: 0.5rem 0; color: #666; font-size: 0.9rem; }
+        .auth-footer a { color: #667eea; text-decoration: none; }
+        .auth-features { display: flex; justify-content: space-around; margin-top: 2rem; }
+        .feature-item { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; color: white; }
+        .feature-item i { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        @media (max-width: 768px) {
+            .auth-container { grid-template-columns: 1fr; }
+            .auth-background { display: none; }
+            .auth-card { padding: 2rem; margin: 1rem; border-radius: 12px; }
+        }
+    </style>
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <i class="fas fa-ship"></i>
+                    <h1>CruiseManager</h1>
+                </div>
+                <h2>Welcome Back</h2>
+                <p>Sign in to your account to continue</p>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" name="email" required placeholder="Enter your email">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" name="password" required placeholder="Enter your password">
+                        <button type="button" class="password-toggle" onclick="togglePassword('password')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="rememberMe" name="rememberMe">
+                        <span class="checkmark"></span>
+                        Remember me
+                    </label>
+                    <a href="forgot-password.html" class="forgot-link">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Sign In
+                </button>
+            </form>
+
+
+
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="signup.html">Sign up here</a></p>
+                <p><a href="index.html">← Back to Home</a></p>
+            </div>
+        </div>
+
+        <div class="auth-background">
+            <div class="auth-image">
+                <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Cruise Ship">
+            </div>
+            <div class="auth-overlay">
+                <h3>Set Sail on Your Next Adventure</h3>
+                <p>Join thousands of travelers who trust CruiseManager for their perfect cruise experience.</p>
+                <div class="auth-features">
+                    <div class="feature-item">
+                        <i class="fas fa-ship"></i>
+                        <span>Premium Fleet</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-globe"></i>
+                        <span>Worldwide Destinations</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-star"></i>
+                        <span>5-Star Service</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-firestore-compat.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

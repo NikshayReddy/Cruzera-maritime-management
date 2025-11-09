@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cruzera - Professional Cruise Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-anchor"></i>
+                <span>Cruzera</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#cruises" class="nav-link">Cruises</a></li>
+                <li><a href="#ships" class="nav-link">Fleet</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+            </ul>
+            <div class="nav-auth">
+                <a href="admin-login.html" class="btn btn-outline" style="margin-right: 0.5rem;">
+                    <i class="fas fa-shield-alt"></i> Admin
+                </a>
+                <a href="booking.html" class="btn btn-primary" style="margin-right: 0.5rem;">
+                    <i class="fas fa-ticket-alt"></i> Book Now
+                </a>
+                <a href="login.html" class="btn btn-outline">Login</a>
+                <a href="signup.html" class="btn btn-primary">Sign Up</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-container">
+                <div class="hero-main-content">
+                    <div class="hero-badge">
+                        <i class="fas fa-anchor"></i>
+                        <span>Premium Cruise Experience</span>
+                    </div>
+                    <h1>Welcome to <span class="brand-highlight">CruiseManager</span></h1>
+                    <p class="hero-subtitle">Experience luxury cruising with world-class amenities, exotic destinations, and unforgettable memories</p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-label">Destinations</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">15</div>
+                            <div class="stat-label">Luxury Ships</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">100K+</div>
+                            <div class="stat-label">Happy Guests</div>
+                        </div>
+                    </div>
+                    <div class="search-bar">
+                        <div class="search-container">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" id="searchInput" placeholder="Search destinations, ships, or cruises...">
+                            <button id="searchBtn" class="btn btn-primary search-btn">
+                                Search
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hero-actions">
+                        <a href="booking.html" class="btn btn-hero-primary">
+                            <i class="fas fa-calendar-check"></i>
+                            Book Your Cruise
+                        </a>
+                        <a href="#cruises" class="btn btn-hero-outline">
+                            <i class="fas fa-compass"></i>
+                            Explore Destinations
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-cards-container">
+                    <div class="floating-card card-1">
+                        <i class="fas fa-utensils"></i>
+                        <span>Fine Dining</span>
+                    </div>
+                    <div class="floating-card card-2">
+                        <i class="fas fa-spa"></i>
+                        <span>Spa & Wellness</span>
+                    </div>
+                    <div class="floating-card card-3">
+                        <i class="fas fa-music"></i>
+                        <span>Entertainment</span>
+                    </div>
+                    <div class="floating-card card-4">
+                        <i class="fas fa-swimming-pool"></i>
+                        <span>Pool & Recreation</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Cruises Section -->
+        <section id="cruises" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Featured Cruises</h2>
+                    <p>Discover our most popular cruise destinations and experiences</p>
+                </div>
+                <div class="cruises-grid" id="cruisesGrid">
+                    <!-- Cruise cards will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Fleet Section -->
+        <section id="ships" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Our Luxury Fleet</h2>
+                    <p>State-of-the-art ships designed for comfort and adventure</p>
+                </div>
+                <div class="ships-grid" id="shipsGrid">
+                    <!-- Ship cards will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Onboard Services</h2>
+                    <p>Everything you need for the perfect cruise experience</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-bed"></i>
+                        </div>
+                        <h3>Luxury Accommodations</h3>
+                        <p>Spacious staterooms and suites with ocean views, premium amenities, and personalized service</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-cocktail"></i>
+                        </div>
+                        <h3>World-Class Dining</h3>
+                        <p>Multiple restaurants, specialty cuisines, and 24/7 room service with gourmet options</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-theater-masks"></i>
+                        </div>
+                        <h3>Live Entertainment</h3>
+                        <p>Broadway-style shows, live music, comedy acts, and themed parties every night</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                        <h3>Fitness & Wellness</h3>
+                        <p>State-of-the-art gym, spa treatments, yoga classes, and wellness programs</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-child"></i>
+                        </div>
+                        <h3>Family Activities</h3>
+                        <p>Kids clubs, teen zones, family games, and supervised activities for all ages</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-wifi"></i>
+                        </div>
+                        <h3>Modern Amenities</h3>
+                        <p>High-speed internet, mobile apps, digital services, and smart cabin features</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section about-section">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>About CruiseManager</h2>
+                        <p>With over 30 years of experience in luxury cruising, CruiseManager has been setting the standard for exceptional maritime hospitality. Our fleet of modern ships takes you to the world's most beautiful destinations while providing unparalleled comfort and service.</p>
+                        <div class="about-features">
+                            <div class="feature-item">
+                                <i class="fas fa-award"></i>
+                                <span>Award-winning service</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-globe"></i>
+                                <span>Worldwide destinations</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Safety certified</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-leaf"></i>
+                                <span>Eco-friendly operations</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Cruise Ship" />
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-ship"></i> CruiseManager</h3>
+                    <p>Your gateway to unforgettable cruise experiences around the world.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="booking.html">Book a Cruise</a></li>
+                        <li><a href="dashboard.html">My Account</a></li>
+                        <li><a href="#ships">Our Fleet</a></li>
+                        <li><a href="#services">Services</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Travel Insurance</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-phone"></i> 1-800-CRUISE-1</p>
+                        <p><i class="fas fa-envelope"></i> info@cruisemanager.com</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Miami, FL 33101</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CruiseManager. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-firestore-compat.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

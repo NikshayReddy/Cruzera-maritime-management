@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation - Cruise Manager</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .confirmation-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .success-icon {
+            font-size: 4rem;
+            color: #28a745;
+            margin-bottom: 20px;
+        }
+        .booking-details {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            padding: 8px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .detail-row:last-child {
+            border-bottom: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .action-buttons {
+            margin-top: 30px;
+        }
+        .btn {
+            padding: 12px 24px;
+            margin: 0 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        .btn:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="confirmation-container">
+        <div class="success-icon">✅</div>
+        <h1>Booking Confirmed!</h1>
+        <p>Thank you for choosing Cruise Manager. Your booking has been successfully processed.</p>
+        
+        <div class="booking-details">
+            <h3>Booking Details</h3>
+            <div class="detail-row">
+                <span>Booking ID:</span>
+                <span id="bookingId">Loading...</span>
+            </div>
+            <div class="detail-row">
+                <span>Cruise:</span>
+                <span id="cruiseName">Loading...</span>
+            </div>
+            <div class="detail-row">
+                <span>Passenger:</span>
+                <span id="passengerName">Loading...</span>
+            </div>
+            <div class="detail-row">
+                <span>Departure Date:</span>
+                <span id="departureDate">Loading...</span>
+            </div>
+            <div class="detail-row">
+                <span>Room Type:</span>
+                <span id="roomType">Loading...</span>
+            </div>
+            <div class="detail-row">
+                <span>Total Amount:</span>
+                <span id="totalAmount">Loading...</span>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="dashboard.html" class="btn btn-primary">View My Bookings</a>
+            <a href="booking.html" class="btn btn-secondary">Book Another Cruise</a>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get booking ID from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const bookingId = urlParams.get('booking');
+            
+            if (bookingId) {
+                document.getElementById('bookingId').textContent = bookingId;
+                
+                // Try to get booking details from localStorage or API
+                const bookingData = localStorage.getItem('lastBooking');
+                if (bookingData) {
+                    const booking = JSON.parse(bookingData);
+                    document.getElementById('cruiseName').textContent = booking.cruiseName || 'Caribbean Paradise';
+                    document.getElementById('passengerName').textContent = booking.passengerName || 'Guest';
+                    document.getElementById('departureDate').textContent = booking.departureDate || 'TBD';
+                    document.getElementById('roomType').textContent = booking.roomType || 'Interior';
+                    document.getElementById('totalAmount').textContent = utils.formatCurrency(booking.totalAmount || 899);
+                } else {
+                    // Default values if no booking data
+                    document.getElementById('cruiseName').textContent = 'Caribbean Paradise';
+                    document.getElementById('passengerName').textContent = 'Guest';
+                    document.getElementById('departureDate').textContent = 'March 15, 2024';
+                    document.getElementById('roomType').textContent = 'Interior';
+                    document.getElementById('totalAmount').textContent = '$899.00';
+                }
+            } else {
+                document.getElementById('bookingId').textContent = 'No booking ID provided';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+{
+  "name": "cruzera-cruise-management",
+  "version": "1.0.0",
+  "description": "Cruzera - Professional cruise ship management system with advanced booking, passenger management, and fleet operations",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js",
+    "test": "jest",
+    "build": "webpack --mode production"
+  },
+  "keywords": [
+    "cruzera",
+    "cruise",
+    "ship",
+    "management",
+    "booking",
+    "travel",
+    "hospitality",
+    "maritime",
+    "fleet"
+  ],
+  "author": "Cruzera Maritime Solutions",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "firebase": "^10.5.0",
+    "firebase-admin": "^11.11.0",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "express-rate-limit": "^7.1.5",
+    "winston": "^3.11.0",
+    "dotenv": "^16.3.1",
+    "jsonwebtoken": "^9.0.2",
+    "bcryptjs": "^2.4.3",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^6.9.7",
+    "moment": "^2.29.4",
+    "uuid": "^9.0.1",
+    "open": "^9.1.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1",
+    "jest": "^29.7.0",
+    "supertest": "^6.3.3",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
